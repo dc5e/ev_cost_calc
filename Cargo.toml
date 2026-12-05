@@ -11,3 +11,4 @@ jiff-tzdb-platform = "1.0.0"
 log = "0.4.35"
 pdf-inspector = "1.27.2"
 regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }

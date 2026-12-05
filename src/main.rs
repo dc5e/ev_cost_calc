@@ -1,10 +1,17 @@
+use crate::{csv::read_csv, pdf::read_pdf};
 use env_logger::Env;
-use ev_cost_calc::pdf::read_pdf;
 use log::info;
+
+pub mod csv;
+pub mod pdf;
 
 fn main() {
     env_logger::Builder::from_env(Env::default().default_filter_or("info")).init();
 
-    let bill = read_pdf("document-01.pdf").expect("Failed to read PDF file");
+    let bill = read_pdf("document-0.pdf").expect("Failed to read PDF file");
     info!("{:?}", bill);
+
+    let csv = read_csv("FCAE74-Vue-1DAY.csv", bill.start_date, bill.end_date)
+        .expect("Failed to read CSV file");
+    info!("{:?}", csv);
 }
