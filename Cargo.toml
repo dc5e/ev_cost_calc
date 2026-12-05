@@ -1,0 +1,10 @@
+[package]
+name = "ev_cost_calc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+csv = "1.4.0"
+pdf-inspector = "1.27.2"
+regex = "1.13.2"
+struct_iterable = "0.1.1"
