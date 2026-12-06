@@ -6,9 +6,15 @@ edition = "2024"
 [dependencies]
 csv = "1.4.0"
 env_logger = "0.11.12"
+google-sheets4 = "7.0.0"
+hyper = "1.13.0"
+hyper-rustls = "0.27.10"
 jiff = "1.1.0"
 jiff-tzdb-platform = "1.0.0"
 log = "0.4.35"
 pdf-inspector = "1.27.2"
 regex = "1.13.2"
+rustls = { version = "0.23.48", features = ["aws-lc-rs", "ring"] }
 serde = { version = "1.0.229", features = ["derive"] }
+tokio = { version = "1.54.1", features = ["full"] }
+yup-oauth2 = { version = "12.1.2", features = ["service-account"] }
