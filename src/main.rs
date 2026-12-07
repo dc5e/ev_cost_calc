@@ -1,4 +1,4 @@
-use crate::{csv::read_csv, pdf::read_pdf, sheets::login};
+use crate::{csv::read_csv, pdf::read_pdf, sheets::SheetsClient};
 use env_logger::Env;
 use log::info;
 
@@ -13,9 +13,13 @@ async fn main() {
     let bill = read_pdf("document-0.pdf").expect("Failed to read PDF file");
     info!("{:?}", bill);
 
-    let csv = read_csv("FCAE74-Vue-1DAY.csv", bill.start_date, bill.end_date)
+    let usage = read_csv("FCAE74-Vue-1DAY.csv", bill.start_date, bill.end_date)
         .expect("Failed to read CSV file");
-    info!("{:?}", csv);
+    info!("{:?}", usage);
 
-    login().await;
+    let sheets_client = SheetsClient::login()
+        .await
+        .expect("Failed to login to Google Sheets");
+    //sheets_client.get_spreadsheet().await.expect("Failed to get spreadsheet");
+    sheets_client.check_and_insert(bill, usage).await;
 }
